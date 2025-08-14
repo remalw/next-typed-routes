@@ -33,3 +33,12 @@ function toRouteSpec(relPath: string): RouteSpec {
     .map((s) => s.slice(1, -1));
   return { pattern, params };
 }
+
+
+export function isCatchAll(segment: string): boolean {
+  return segment.startsWith('[...') && segment.endsWith(']');
+}
+
+export function isOptionalCatchAll(segment: string): boolean {
+  return segment.startsWith('[[...') && segment.endsWith(']]');
+}
