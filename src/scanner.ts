@@ -42,3 +42,8 @@ export function isCatchAll(segment: string): boolean {
 export function isOptionalCatchAll(segment: string): boolean {
   return segment.startsWith('[[...') && segment.endsWith(']]');
 }
+
+
+export function stripRouteGroups(pattern: string): string {
+  return pattern.replace(/\/\([^)]+\)/g, '');
+}
